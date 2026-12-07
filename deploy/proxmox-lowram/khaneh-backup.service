@@ -1,0 +1,5 @@
+[Unit]
+Description=Backup Khaneh Khalagh SQLite database
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/khaneh-backup-db

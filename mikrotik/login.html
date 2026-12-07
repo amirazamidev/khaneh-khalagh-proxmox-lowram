@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fb"><title>ورود به اینترنت | خانه خلاق</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 20% 20%,#c9ddfd,transparent 36%),radial-gradient(circle at 80% 75%,#e0cdf9,transparent 42%),#edf2fb;color:#283450;font-family:Tahoma,Arial,sans-serif;padding:16px}.glass{width:min(440px,100%);background:rgba(255,255,255,.62);border:1px solid #fff;border-radius:30px;padding:35px;box-shadow:0 24px 70px rgba(67,77,137,.12)}.mark{font-size:38px;color:#7981df}.head{text-align:center}.head h1{font-size:28px;margin:9px 0 2px}.head small{color:#8793af}.wifi{font-size:30px;display:block;margin:20px auto 5px;text-align:center}.info{text-align:center;font-size:12px;color:#8591a9;margin-bottom:28px;line-height:2}.field{display:block;color:#6b7793;font-size:12px;margin:15px 0}.field input{margin-top:7px;display:block;width:100%;border:1px solid #e1e6f4;border-radius:12px;background:rgba(255,255,255,.8);padding:13px;font-size:15px;outline:none}.btn{display:block;width:100%;background:#6972db;color:white;border:0;border-radius:12px;padding:14px;font-weight:bold;font-size:13px;margin:18px 0 12px}.link{display:block;text-align:center;color:#6f7bc1;font-size:12px;text-decoration:none;padding:10px}.note{text-align:center;font-size:10px;color:#98a5b8;line-height:1.9;margin-top:18px}.error{background:#ffedf1;color:#b24c70;border-radius:10px;padding:12px;font-size:12px;margin:15px 0}.location{text-align:center;color:#97a2b7;font-size:11px;margin-top:15px}
+</style>
+</head>
+<body>
+<main class="glass">
+ <div class="head"><div class="mark">⌂</div><h1>خانه خلاق</h1><small>فضای کار اشتراکی و جامعه خلاقان اصفهان</small></div>
+ <span class="wifi" aria-hidden="true">◉</span>
+ <p class="info">ورود به اینترنت ویژه اعضای تأییدشده مجموعه</p>
+ $(if error)<div class="error">$(error)</div>$(endif)
+ <!-- Configure HTTPS HotSpot login on MikroTik. Never send these credentials over plain HTTP. -->
+ <form action="$(link-login-only)" method="post">
+   <input type="hidden" name="dst" value="$(link-orig)">
+   <input type="hidden" name="popup" value="true">
+   <label class="field">نام کاربری اینترنت<input type="text" name="username" required autocomplete="username" autocapitalize="off" dir="ltr"></label>
+   <label class="field">رمز اختصاصی اینترنت<input type="password" name="password" required autocomplete="current-password" dir="ltr"></label>
+   <button class="btn" type="submit">اتصال به اینترنت</button>
+ </form>
+ <!-- Replace example.org after deployment, and add the real app host to the HotSpot Walled Garden. -->
+ <a class="link" href="https://REPLACE_WITH_MEMBER_APP_DOMAIN/">دریافت اعتبارنامه از پنل اعضا</a>
+ <div class="note">حساب اعضا در سرور مرکزی خانه خلاق است؛<br>روی روتر کاربر محلی ساخته نمی‌شود.</div>
+ <div class="location">اصفهان، شیخ صدوق ۴</div>
+</main>
+</body>
+</html>

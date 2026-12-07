@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-mode="portal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="سه پیش‌نمایش تعاملی از پورتال اینترنت و چت محلی همکار هاب">
+<title>همکار هاب | مقایسهٔ سه طرح</title>
+<style>
+  :root{color-scheme:dark;--bg:#111515;--panel:#1b2221;--raised:#252d2b;--ink:#f3f5ef;--muted:#aebbb4;--line:#3a4742;--accent:#f4cd79;--on:#191b15;--good:#a1e2bb;--radius:19px;font-family:Tahoma,Arial,sans-serif}
+  [data-mode=chat]{color-scheme:light;--bg:#e9efed;--panel:#f9fbfa;--raised:#e8f0ed;--ink:#172a27;--muted:#4e625d;--line:#c4d2cc;--accent:#126653;--on:#fff;--good:#126653;--radius:13px}
+  [data-mode=dash]{color-scheme:light;--bg:#f4ede2;--panel:#fffaf2;--raised:#efe4d4;--ink:#342726;--muted:#665752;--line:#dbccbc;--accent:#8a352d;--on:#fff;--good:#356043;--radius:26px}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.75}
+  button,input,select{font:inherit}
+  button{cursor:pointer;color:inherit}
+  button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  button:active{scale:.98}
+  button:disabled{cursor:default}
+  [hidden]{display:none!important}
+  .wrap{width:min(1200px,100% - 64px);margin-inline:auto}
+  .skip{position:absolute;inset-inline-start:1rem;top:.5rem;translate:0 -150%;z-index:5;background:var(--panel);color:var(--ink);padding:.5rem .75rem}
+  .skip:focus{translate:0}
+  .lab{background:#242726;color:#fff;border-bottom:1px solid #444d49}
+  .lab .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between;padding-block:9px}
+  .lab-title{color:#d5ded9;font-size:13px;white-space:nowrap}
+  .variant-group{display:flex;gap:4px;padding:3px;border:1px solid #52605a;border-radius:12px}
+  .variant-group button,.network-toggle{border:0;background:transparent;color:#ebf1ed;min-height:44px;padding:0 12px;border-radius:8px;font-size:13px;white-space:nowrap}
+  .variant-group button:hover,.network-toggle:hover{background:#424c47}
+  .variant-group button[aria-pressed=true]{background:#e8f0ea;color:#14231d;font-weight:bold}
+  .network-toggle{border:1px solid #52605a}
+  .appbar{border-bottom:1px solid var(--line);background:var(--panel)}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:bold;white-space:nowrap}
+  .mark{display:grid;grid-template-columns:repeat(2,7px);grid-template-rows:repeat(2,7px);place-content:center;gap:3px;background:var(--accent);width:38px;height:38px;border-radius:11px;color:var(--on)}
+  .mark i{border:1.5px solid currentColor;border-radius:2px}
+  .mark i:nth-child(2){background:currentColor}
+  .nav{display:flex;align-items:stretch;gap:5px}
+  .nav button{background:transparent;border:0;border-bottom:2px solid transparent;min-height:54px;padding:0 14px;font-size:14px;color:var(--muted);white-space:nowrap}
+  .nav button:hover,.nav button[aria-current=page]{color:var(--accent);border-bottom-color:var(--accent)}
+  .network{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);padding:0 12px;min-height:44px;border-radius:50px;color:var(--good);font-size:13px;white-space:nowrap}
+  .network[data-online=false]{color:var(--accent)}
+  .dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+  .screen{padding-block:26px 36px}
+  .heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-block:0 18px}
+  h1,h2,h3,p{margin:0}
+  h1{font-size:clamp(24px,4vw,36px);line-height:1.45}
+  h2{font-size:20px;line-height:1.5}
+  h3{font-size:15px}
+  .muted,.section-meta{color:var(--muted)}
+  .section-meta{font-size:13px}
+  .split{display:grid;grid-template-columns:minmax(285px,.82fr) minmax(0,1.7fr);gap:18px;align-items:start}
+  .pane{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .pane-head{padding:18px 20px;border-bottom:1px solid var(--line)}
+  .pane-body{padding:18px 20px}
+  .connection-state{display:flex;align-items:center;gap:8px;color:var(--good);font-weight:bold;font-size:14px}
+  .connection-state[data-online=false]{color:var(--accent)}
+  .stats{margin-block:15px 20px}
+  .stats label,.stats small{color:var(--muted)}
+  .stats label{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+  .stats small{display:block;font-size:12px;margin-top:5px}
+  progress{width:100%;height:8px;display:block;margin:10px 0 0;accent-color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--line);background:transparent;border-radius:9px;padding:8px 14px;font-weight:bold;font-size:14px;line-height:1.5;text-align:center;transition:background .15s}
+  .btn:hover{background:var(--raised)}
+  .btn.primary{border-color:transparent;background:var(--accent);color:var(--on)}
+  .btn.primary:hover{filter:brightness(.92)}
+  .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .test-result{margin-top:10px;font-size:13px;color:var(--muted)}
+  .demo-form{display:grid;gap:10px;margin-top:14px}
+  .demo-form label{display:grid;gap:4px;font-size:13px}
+  input{width:100%;min-width:0;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+  .subtabs{display:none;margin-bottom:12px;gap:8px}
+  .subtabs button{flex:1}
+  .subtabs [aria-pressed=true]{background:var(--accent);color:var(--on);border-color:transparent}
+  .chat-grid{display:grid;grid-template-columns:184px minmax(0,1fr)}
+  .channels{background:var(--raised);border-inline-end:1px solid var(--line);padding:10px}
+  .channels h3{padding:6px 9px;margin-bottom:7px}
+  .channel-buttons{display:grid;gap:3px}
+  .channel-buttons button{border:1px solid transparent;border-radius:8px;background:transparent;min-height:44px;text-align:start;padding:5px 8px;font-size:13px;color:var(--muted)}
+  .channel-buttons button:hover,.channel-buttons button[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--line)}
+  .channel-buttons button[aria-pressed=true]{font-weight:bold}
+  .chat-main{min-width:0}
+  .conversation{padding:14px 18px;min-height:238px;max-height:430px;overflow:auto;scrollbar-color:var(--line) transparent}
+  .chat-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line)}
+  .chat-head h2{font-size:17px}
+  .message{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding-block:10px;border-bottom:1px solid var(--line)}
+  .message:last-child{border-bottom:0}
+  .avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--raised);color:var(--accent);font-weight:bold;font-size:13px}
+  .message p{font-size:14px;overflow-wrap:anywhere}
+  .message strong{font-size:13px}
+  .message time{font-size:12px;color:var(--muted);margin-inline-start:9px}
+  .composer{padding:12px;display:flex;gap:8px;border-top:1px solid var(--line)}
+  .composer button{flex:none}
+  .landing{display:grid;grid-template-columns:1.32fr 1fr;gap:14px}
+  .landing button{padding:22px;display:grid;gap:7px;text-align:start;background:var(--panel);border:1px solid var(--line);transition:background .15s,translate .15s}
+  .landing button:first-child{background:var(--accent);color:var(--on);border-color:transparent;min-height:175px}
+  .landing button:hover{translate:0 -2px}
+  .launch-name{display:block;font-size:clamp(20px,4vw,32px);font-weight:bold}
+  .launch-hint{font-size:14px}
+  .secondary{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .secondary button{background:var(--panel);min-height:58px}
+  .quick-network{display:flex;align-items:center;justify-content:space-between;gap:10px;border-block:1px solid var(--line);margin-bottom:14px;padding-block:7px;font-size:14px}
+  .quick-network .btn{flex:none}
+  .return{margin-bottom:12px}
+  .stack{max-width:640px;margin-inline:auto}
+  .rows{list-style:none;padding:0;margin:0}
+  .rows li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .rows li:last-child{border-bottom:0}
+  .rows li strong{font-size:14px}
+  .price{white-space:nowrap;font-size:13px;color:var(--muted)}
+  .cart{display:flex;gap:10px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:12px 16px}
+  .foot{border-top:1px solid var(--line);padding-block:14px;font-size:12px;color:var(--muted)}
+  [data-mode=chat] .chat-grid{grid-template-columns:218px minmax(0,1fr)}
+  [data-mode=chat] .conversation{min-height:290px}
+  [data-mode=dash] h1{font-size:clamp(28px,5vw,47px)}
+  @media(max-width:940px){
+    .wrap{width:calc(100% - 40px)}
+    .split{grid-template-columns:minmax(260px,.78fr) minmax(0,1.35fr);gap:12px}
+    .split .chat-grid{grid-template-columns:1fr}
+    .split .channels{border-inline-end:0;border-bottom:1px solid var(--line)}
+    .split .channels h3{display:none}
+    .split .channel-buttons{display:flex;overflow:auto}
+    .channel-buttons button{white-space:nowrap}
+  }
+  @media(max-width:730px){
+    .wrap{width:calc(100% - 28px)}
+    .lab .wrap{display:grid;grid-template-columns:1fr auto;gap:6px 8px}
+    .variant-group{grid-row:2;grid-column:1/-1}
+    .variant-group button{flex:1;padding-inline:5px}
+    .network-toggle{font-size:12px}
+    .head{display:grid;grid-template-columns:1fr auto;gap:4px;min-height:0;padding-top:8px}
+    .brand{min-height:44px}
+    .nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+    .nav button{min-height:44px;padding:0 3px;font-size:12px}
+    .screen{padding-block:16px 24px}
+    .heading{margin-bottom:12px}
+    .heading .section-meta{display:none}
+    .subtabs{display:flex}
+    .split,.chat-grid,[data-mode=chat] .chat-grid{grid-template-columns:1fr}
+    [data-mobile=internet] .split>.chat-pane,[data-mobile=chat] .split>.internet-pane{display:none}
+    .channels{border-inline-end:0;border-bottom:1px solid var(--line);padding:6px}
+    .channels h3{display:none}
+    .channel-buttons{display:flex;overflow:auto}
+    .pane-head,.pane-body{padding:14px}
+    .chat-head,.conversation{padding-inline:12px}
+    .landing{grid-template-columns:1fr;gap:8px}
+    .landing button,.landing button:first-child{min-height:88px;padding:12px 16px;gap:1px}
+    .secondary{gap:6px;margin-top:8px}
+    .secondary button{padding-inline:4px;font-size:12px}
+  }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#screen">رفتن به محتوای اصلی</a>
+<header class="lab" aria-label="کنترل‌های پیش‌نمایش">
+  <div class="wrap">
+    <span class="lab-title">مقایسهٔ طرح‌ها</span>
+    <div class="variant-group" role="group" aria-label="انتخاب طرح">
+      <button type="button" data-variant="portal" aria-pressed="true">پورتال‌محور</button>
+      <button type="button" data-variant="chat" aria-pressed="false">چت‌محور</button>
+      <button type="button" data-variant="dash" aria-pressed="false">پیشخوان</button>
+    </div>
+    <button type="button" class="network-toggle" id="toggle-network">شبیه‌سازی قطع اینترنت</button>
+  </div>
+</header>
+<header class="appbar">
+  <div class="wrap head">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>همکار هاب</div>
+    <nav class="nav" aria-label="بخش‌های همکار هاب">
+      <button type="button" data-go="home" aria-current="page">پورتال و چت</button>
+      <button type="button" data-go="members">حاضرین</button>
+      <button type="button" data-go="cafe">سفارش کافه</button>
+      <button type="button" data-go="services">امکانات</button>
+    </nav>
+    <button type="button" class="network" id="network-status" data-go="internet"><span class="dot" aria-hidden="true"></span><span id="network-label">اینترنت فعال</span></button>
+  </div>
+</header>
+<main class="wrap screen" id="screen" tabindex="-1"></main>
+<footer class="foot"><div class="wrap">پیش‌نمایش تعاملی با داده‌های نمونه · بدون اتصال به میکروتیک یا سرور چت</div></footer>
+<script>
+  const channels = ['عمومی و لابی','همکاری و تخصص‌ها','کافه و سفارش ناهار','اتاق جلسات و تماس','تابلو اعلانات و رویدادها'];
+  const messages = [
+    [['همکار مهمان','۱۰:۱۵','سلام، برای جلسهٔ امروز اتاق آزاد داریم؟'],['پذیرش','۱۰:۱۹','اتاق کوچک از ساعت ۱۱ خالیه.'],['عضو میز اشتراکی','۱۰:۲۴','ممنون، من برای ساعت ۱۱ میام.']],
+    [['همکار مهمان','۰۹:۴۰','کسی برای بررسی طرح رابط کاربری وقت داره؟']],
+    [['کافه','۱۰:۰۰','برای ثبت سفارش، بخش سفارش کافه رو باز کنید.']],
+    [['پذیرش','۰۹:۰۰','وضعیت اتاق‌ها رو در بخش امکانات ببینید.']],
+    [['پذیرش','۰۸:۵۵','برای تماس‌های صوتی لطفاً از اتاق تماس استفاده کنید.']]
+  ];
+  const menu = [['اسپرسو','۵۵ هزار تومان'],['چای','۳۵ هزار تومان'],['آمریکانو','۶۵ هزار تومان']];
+  const state = {mode:'portal', view:'home', mobile:null, online:true, channel:0, order:[], ordered:false, tested:false, draft:''};
+  const mobileView = () => state.mobile ?? (state.online ? 'chat' : 'internet');
+  const screen = document.querySelector('#screen');
+  const format = new Intl.NumberFormat('fa-IR');
+  const lead = (title, info = '') => '<div class="heading"><h1>' + title + '</h1>' + (info ? '<span class="section-meta">' + info + '</span>' : '') + '</div>';
+  const back = '<button type="button" class="btn return" data-go="home">بازگشت به صفحهٔ اصلی</button>';
+  const button = (label, action, primary=false) => '<button type="button" class="btn' + (primary ? ' primary' : '') + '" data-action="' + action + '">' + label + '</button>';
+
+  function internet() {
+    let body;
+    if (state.online) {
+      body = '<div class="stats"><label for="quota"><span>مصرف سهمیه</span><strong>۷۰٪</strong></label><progress id="quota" max="100" value="70"></progress><small>۳ گیگابایت از ۱۰ گیگابایت باقی مانده</small></div>' +
+        '<div class="actions">' + button('تست اتصال','test') + button('قطع اینترنت','disconnect') + '</div>' +
+        '<p class="test-result" role="status">' + (state.tested ? 'نتیجهٔ نمونه · تأخیر ۸ میلی‌ثانیه' : '') + '</p>';
+    } else {
+      body = '<form class="demo-form" id="login"><label>نام کاربری نمونه<input dir="ltr" value="demo" readonly></label><label>رمز عبور نمونه<input type="password" dir="ltr" value="demo" readonly autocomplete="off"></label><button class="btn primary" type="submit">اتصال آزمایشی به اینترنت</button></form>';
+    }
+    return '<section class="pane internet-pane" aria-labelledby="internet-title"><header class="pane-head"><h2 id="internet-title">اینترنت فضای کار</h2><p class="section-meta">درگاه ورود میکروتیک</p></header><div class="pane-body"><p class="connection-state" data-online="' + state.online + '"><span class="dot" aria-hidden="true"></span>' + (state.online ? 'اینترنت این دستگاه فعال است' : 'اینترنت غیرفعال است') + '</p>' + body + '</div></section>';
+  }
+
+  function chat() {
+    const buttons = channels.map((name,i) => '<button type="button" data-channel="' + i + '" aria-pressed="' + (i===state.channel) + '"># ' + name + '</button>').join('');
+    return '<section class="pane chat-pane" aria-labelledby="chat-title"><div class="chat-grid"><aside class="channels" aria-label="کانال‌ها"><h3>کانال‌ها</h3><div class="channel-buttons">' + buttons + '</div></aside><div class="chat-main"><header class="chat-head"><h2 id="chat-title">' + channels[state.channel] + '</h2><span class="section-meta">چت محلی</span></header><div class="conversation" role="log" aria-label="پیام‌های کانال"></div><form class="composer" id="message-form"><input id="message" aria-label="پیام" placeholder="پیام بنویسید…" maxlength="400" required><button type="submit" class="btn primary">ارسال</button></form></div></div></section>';
+  }
+
+  function renderMessages() {
+    const log = screen.querySelector('.conversation');
+    if (!log) return;
+    log.replaceChildren(...messages[state.channel].map(([author, time, content]) => {
+      const item = document.createElement('article');
+      item.className = 'message';
+      item.innerHTML = '<div class="avatar" aria-hidden="true"></div><div><strong></strong><time></time><p></p></div>';
+      item.querySelector('.avatar').textContent = author.slice(0,1);
+      item.querySelector('strong').textContent = author;
+      item.querySelector('time').textContent = time;
+      item.querySelector('p').textContent = content;
+      return item;
+    }));
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function home() {
+    if (state.mode === 'portal') {
+      return lead('پورتال و چت','شبکهٔ داخلی فضای کار') + '<div class="subtabs" role="group" aria-label="نمای موبایل"><button type="button" class="btn" data-mobile-tab="internet" aria-pressed="' + (mobileView()==='internet') + '">اینترنت</button><button type="button" class="btn" data-mobile-tab="chat" aria-pressed="' + (mobileView()==='chat') + '">چت محلی</button></div><div class="split">' + internet() + chat() + '</div>';
+    }
+    if (state.mode === 'chat') {
+      return lead('چت فضای کار') + '<div class="quick-network"><span>' + (state.online ? 'وای‌فای فضای کار' : 'چت محلی همچنان در دسترس است') + '</span><button type="button" class="btn' + (state.online ? '' : ' primary') + '" data-go="internet">' + (state.online ? 'جزئیات اتصال' : 'ورود به اینترنت') + '</button></div>' + chat();
+    }
+    return lead('پیشخوان فضای کار') + '<div class="landing"><button type="button" class="pane" data-go="internet"><span class="launch-name">اینترنت فضای کار</span><span class="launch-hint">' + (state.online ? 'فعال · مشاهدهٔ سهمیه و اتصال' : 'غیرفعال · ورود به اینترنت') + '</span></button><button type="button" class="pane" data-go="chat"><span class="launch-name">چت محلی</span><span class="launch-hint">کانال‌ها و گفت‌وگوهای فضای کار</span></button></div><div class="secondary"><button type="button" class="btn" data-go="members">حاضرین</button><button type="button" class="btn" data-go="cafe">سفارش کافه</button><button type="button" class="btn" data-go="services">امکانات</button></div>';
+  }
+
+  function serviceView() {
+    if (state.view === 'cafe') {
+      const items = menu.map(([name, price],i) => '<li><div><strong>' + name + '</strong> <span class="price">' + price + '</span></div><button type="button" class="btn" data-add="' + i + '" aria-label="افزودن ' + name + '">افزودن</button></li>').join('');
+      return lead('سفارش کافه') + '<section class="pane"><ul class="rows">' + items + '</ul><div class="cart"><span role="status">' + (state.ordered ? 'سفارش نمونه ثبت شد' : format.format(state.order.length) + ' مورد در سفارش') + '</span><button type="button" data-action="order" class="btn primary" ' + (state.order.length ? '' : 'disabled') + '>ثبت سفارش نمونه</button></div></section>';
+    }
+    if (state.view === 'members') {
+      return lead('حاضرین') + '<section class="pane"><ul class="rows"><li><strong>پذیرش</strong><span class="muted">ورودی</span></li><li><strong>عضو میز اشتراکی</strong><span class="muted">سالن اصلی</span></li></ul></section>';
+    }
+    return lead('امکانات فضای کار') + '<section class="pane"><ul class="rows"><li><strong>اتاق جلسهٔ کوچک</strong><span class="muted">آزاد</span></li><li><strong>اتاق تماس</strong><span class="muted">در حال استفاده</span></li><li><strong>اسپرسو بار</strong><span class="muted">سفارش از کافه</span></li></ul></section>';
+  }
+
+  function render(focusSelector) {
+    document.documentElement.dataset.mode = state.mode;
+    document.documentElement.dataset.mobile = mobileView();
+    document.querySelectorAll('[data-variant]').forEach(control => control.setAttribute('aria-pressed', String(control.dataset.variant === state.mode)));
+    document.querySelectorAll('.nav [data-go]').forEach(control => {
+      const current = state.view === control.dataset.go || (control.dataset.go === 'home' && ['chat','internet'].includes(state.view));
+      if (current) control.setAttribute('aria-current','page');
+      else control.removeAttribute('aria-current');
+    });
+    document.querySelector('#network-status').dataset.online = String(state.online);
+    document.querySelector('#network-label').textContent = state.online ? 'اینترنت فعال' : 'اینترنت غیرفعال';
+    document.querySelector('#toggle-network').textContent = state.online ? 'شبیه‌سازی قطع اینترنت' : 'شبیه‌سازی وصل اینترنت';
+    if (state.view === 'home') screen.innerHTML = home();
+    else if (state.view === 'internet') screen.innerHTML = '<div class="stack">' + back + internet() + '</div>';
+    else if (state.view === 'chat') screen.innerHTML = back + lead('چت فضای کار') + chat();
+    else screen.innerHTML = '<div class="stack">' + serviceView() + '</div>';
+    renderMessages();
+    const composer = screen.querySelector('#message');
+    if (composer) composer.value = state.draft;
+    if (focusSelector) (document.querySelector(focusSelector) ?? screen).focus({preventScroll:true});
+  }
+
+  function setNetwork(online) {
+    state.online = online;
+    state.tested = false;
+  }
+
+  document.addEventListener('click', event => {
+    const control = event.target.closest('button');
+    if (!control) return;
+    const {variant, go, mobileTab, channel, action, add} = control.dataset;
+    if (variant) {
+      state.mode = variant;
+      state.view = 'home';
+      state.mobile = null;
+      render();
+    } else if (control.id === 'toggle-network') {
+      setNetwork(!state.online);
+      render();
+    } else if (go) {
+      state.view = go;
+      if (go === 'home') state.mobile = null;
+      render('#screen');
+    } else if (mobileTab) {
+      state.mobile = mobileTab;
+      render('[data-mobile-tab="' + mobileTab + '"]');
+    } else if (channel !== undefined) {
+      state.channel = Number(channel);
+      state.draft = '';
+      render('[data-channel="' + channel + '"]');
+      document.querySelector('[data-channel="' + channel + '"]').scrollIntoView({block:'nearest',inline:'nearest'});
+    } else if (action === 'test') {
+      state.tested = true;
+      document.querySelector('.test-result').textContent = 'نتیجهٔ نمونه · تأخیر ۸ میلی‌ثانیه';
+    } else if (action === 'disconnect') {
+      setNetwork(false);
+      render('#login button');
+    } else if (add !== undefined) {
+      state.order.push(Number(add));
+      state.ordered = false;
+      render('[data-add="' + add + '"]');
+    } else if (action === 'order') {
+      state.order = [];
+      state.ordered = true;
+      render('#screen');
+    }
+  });
+
+  screen.addEventListener('input', event => {
+    if (event.target.id === 'message') state.draft = event.target.value;
+  });
+  screen.addEventListener('submit', event => {
+    event.preventDefault();
+    if (event.target.id === 'login') {
+      setNetwork(true);
+      if (state.view === 'home') state.mobile = 'internet';
+      render('[data-action="test"]');
+    } else {
+      const input = screen.querySelector('#message');
+      const message = input.value.trim();
+      if (!message) return;
+      const time = new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(new Date());
+      messages[state.channel].push(['شما',time,message]);
+      input.value = '';
+      state.draft = '';
+      renderMessages();
+      input.focus();
+    }
+  });
+  render();
+</script>
+</body>
+</html>

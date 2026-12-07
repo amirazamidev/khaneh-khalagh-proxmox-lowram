@@ -1,0 +1,31 @@
+[Unit]
+Description=Khaneh Khalagh lightweight member portal and chat
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=khaneh
+Group=khaneh
+WorkingDirectory=/opt/khaneh-khalagh
+EnvironmentFile=/etc/khaneh-khalagh/khaneh.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/khaneh-khalagh/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000 --workers 1 --loop asyncio --http h11 --timeout-keep-alive 4 --limit-concurrency 80 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+MemoryHigh=200M
+MemoryMax=350M
+CPUQuota=150%
+TasksMax=80
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/khaneh-khalagh
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
